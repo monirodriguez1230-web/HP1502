@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Pochichu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+/* Fondo */
+body{
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+
+    background: radial-gradient(circle, #020024, #000);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+
+/* Canvas confeti */
+#confetti{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:100;
+}
+
+
+/* Contenedor */
+.container{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50; /* MUY IMPORTANTE */
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Caja */
+.gift-box{
+    width:220px;
+    height:220px;
+    background:linear-gradient(145deg,#4facfe,#00f2fe);
+    border-radius:20px;
+    position:relative;
+    cursor:pointer;
+
+ 
+
+    transform: scale(0);
+    transition: 1s ease;
+}
+
+.show-gift{
+    transform: scale(1);
+}
+
+canvas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+
+    pointer-events: none;
+
+}
+
+/* Tapa delgada */
+.lid{
+    width:230px;
+    height:28px;
+    background:linear-gradient(145deg,#74ebd5,#3fa9f5);
+
+    position:absolute;
+    top:-18px;
+    left:-5px;
+
+    border-radius:15px;
+
+ 
+    z-index:6;
+}
+
+/* Cintas */
+.ribbon-v{
+    width:22px;
+    height:220px;
+    background:linear-gradient(to bottom,#fff,#a0e9ff);
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+    z-index:2;
+}
+
+.ribbon-h{
+    width:220px;
+    height:22px;
+    background:linear-gradient(to right,#fff,#a0e9ff);
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    border-radius:10px;
+    z-index:2;
+}
+
+/* MOÑO */
+.bow{
+    position:absolute;
+    top:-32px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:7;
+    display:flex;
+    align-items:center;
+}
+
+/* Lazos */
+.bow::before,
+.bow::after{
+    content:"";
+    width:32px;
+    height:22px;
+    background:linear-gradient(to right,#fff,#a0e9ff);
+    border-radius:50%;
+}
+
+/* Lazo izquierdo */
+.bow::before{
+    transform:rotate(25deg);
+}
+
+/* Lazo derecho */
+.bow::after{
+    transform:rotate(-25deg);
+}
+
+/* Centro del moño */
+.bow-center{
+    width:14px;
+    height:14px;
+    background:#e8f8ff;
+    border-radius:50%;
+    margin:0 -4px;
+    box-shadow:0 0 5px rgba(255,255,255,0.8);
+}
+
+/* Carta */
+.paper{
+    width:340px;
+    min-height:340px;
+    background:linear-gradient(#fff,#f3fbff);
+    position:absolute;
+
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%) scale(0);
+
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+
+    
+    opacity:0;
+    transition:1s ease;
+    z-index:10;
+}
+
+
+/* Texto */
+.paper p{
+    color:#333;
+    line-height:1.6;
+    font-size:22px;
+
+     font-family: 'Great Vibes', cursive;
+}
+
+
+.paper h2{
+    color:#1a1b1b;
+    margin-bottom:15px;
+
+     font-family: 'Great Vibes', cursive;
+    font-size:32px;
+}
+
+
+/* Aparecer */
+@keyframes appear{
+    to{transform:scale(1);}
+}
+
+/* Mostrar carta */
+.show .paper{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id=c></canvas>
+
+  <script  src="./sc.js"></script>
+
+<!-- Confeti -->
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <div class="gift-box" id="gift">
+
+        <!-- Moño -->
+        <div class="bow">
+            <div class="bow-center"></div>
+        </div>
+
+        <!-- Tapa -->
+        <div class="lid"></div>
+
+        <!-- Cintas -->
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+
+        <!-- Carta -->
+        <div class="paper">
+
+            <h2> ¿Qué es más divertido que 23?<br>
+    ¡24!  </h2>
+
+            <p>
+                Un año más, y en este cumple solo quiero desearte una vida
+        donde te seintas segura, amada y libre.
+                 Sobre todo, que nunca aceptes menos de los que mereces.<br>
+                 Que hoy y siempre te rodee todo lo que te hace sonreir, 
+                 como tú haces sonreir a los demás. <br>
+                Quiero recordarte una vez mas lo importante que eres
+        y que nunca me voy arrepentir de conocer cada faceta de ti.<br>
+        
+        
+          <strong>Te quiero mucho, <em>mi lindo caos 	♥</em></strong>.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* Apertura */
+
+const gift = document.getElementById("gift");
+let opened=false;
+
+gift.addEventListener("click",()=>{
+
+    if(opened) return;
+    opened=true;
+
+    gift.classList.add("show");
+
+    startConfetti();
+
+});
+
+/* ================= CONFETTI ================= */
+
+const confettiCanvas = document.getElementById("confetti");
+const confettiCtx = confettiCanvas.getContext("2d");
+
+function resizeConfetti(){
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+}
+
+resizeConfetti();
+window.addEventListener("resize", resizeConfetti);
+
+let confettiPieces = [];
+
+function createConfetti(){
+
+    confettiPieces = [];
+
+    for(let i=0;i<250;i++){
+
+        confettiPieces.push({
+            x: Math.random() * confettiCanvas.width,
+            y: Math.random() * confettiCanvas.height - confettiCanvas.height,
+            size: Math.random()*6 + 4,
+            speed: Math.random()*3 + 2,
+            color: `hsl(${Math.random()*360},100%,60%)`,
+            rotation: Math.random()*360,
+            spin: (Math.random()-0.5)*8
+        });
+
+    }
+}
+
+function drawConfetti(){
+
+    confettiCtx.clearRect(
+        0,0,
+        confettiCanvas.width,
+        confettiCanvas.height
+    );
+
+    confettiPieces.forEach(p=>{
+
+        confettiCtx.save();
+
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rotation*Math.PI/180);
+
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(
+            -p.size/2,
+            -p.size/2,
+            p.size,
+            p.size
+        );
+
+        confettiCtx.restore();
+
+        p.y += p.speed;
+        p.rotation += p.spin;
+
+    });
+
+    confettiPieces = confettiPieces.filter(
+        p => p.y < confettiCanvas.height + 50
+    );
+
+    if(confettiPieces.length){
+        requestAnimationFrame(drawConfetti);
+    }
+}
+
+function startConfetti(){
+    createConfetti();
+    drawConfetti();
+}
+
+/* Hacerlo global */
+window.startConfetti = startConfetti;
+</script>
+
+</body>
+</html>

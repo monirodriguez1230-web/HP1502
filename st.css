@@ -1,0 +1,43 @@
+/* Canvas ocupa toda la pantalla */
+canvas{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+}
+
+/* Texto inferior */
+p{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:90%;
+    text-align:center;
+
+    font: 14px Verdana;
+    color:#d11d1d;
+
+    text-shadow:0 0 2px white;
+}
+
+/* Links */
+p a{
+    text-decoration:none;
+    color:#e46e6e;
+}
+
+/* Texto grande */
+p > a:first-of-type{
+    font-size:clamp(60px, 20vw, 180px);
+}
+
+/* Span */
+span{
+    font-size:clamp(14px, 4vw, 20px);
+}
+
+body{
+    overflow:hidden;
+}
